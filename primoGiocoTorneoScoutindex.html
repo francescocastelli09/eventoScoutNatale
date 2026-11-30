@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iscrizione Briscola in 4 - Torneo Scout 2026</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f2b1d;color:#f4f4f4;margin:0;padding:20px;line-height:1.6}
+main{max-width:600px;margin:30px auto;background:#1a432c;padding:30px;border-radius:12px;border:2px solid #d4af37;box-shadow:0 4px 15px #0005}
+h1{color:#f8de7e;text-align:center;border-bottom:2px solid #b3000c;padding-bottom:10px}
+.campo-form{margin-bottom:15px}label{display:block;font-weight:bold;margin-bottom:5px}
+input[type=text],input[type=email]{width:100%;padding:10px;border:1px solid #d4af37;border-radius:6px;box-sizing:border-box;font-size:1rem}
+fieldset{border:2px dashed #d4af37;border-radius:8px;padding:15px;margin:20px 0;background:#b3000c26}
+legend{color:#f8de7e;font-weight:bold;padding:0 10px}
+button{width:100%;background:#b3000c;color:white;border:2px solid #d4af37;padding:12px;font-size:1rem;font-weight:bold;border-radius:8px;cursor:pointer}
+button:hover{background:#e60012}button:disabled{opacity:.65;cursor:wait}
+.link-torna{display:block;text-align:center;margin-top:20px;color:#f8de7e;text-decoration:none;font-weight:bold}
+.link-torna:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<h1>⚜️ Iscrizione: Briscola in 4 🃏</h1>
+<p style="text-align:center">Inserisci i dati del referente e del partner per registrare la coppia.</p>
+<form id="formIscrizione" onsubmit="inviaAGoogleSheets(event, 'Briscola in 4')">
+<div class="campo-form"><label for="nome">Nome del Giocatore:</label><input type="text" id="nome" required placeholder="Es. Mario"></div>
+<div class="campo-form"><label for="cognome">Cognome del Giocatore:</label><input type="text" id="cognome" required placeholder="Es. Rossi"></div>
+<div class="campo-form"><label for="email">Indirizzo Email:</label><input type="email" id="email" required placeholder="mario.rossi@email.it"></div>
+<fieldset><legend>🎁 Dati Partner (Obbligatorio per Briscola in 4)</legend>
+<div class="campo-form"><label for="nome_compagno">Nome e Cognome del Partner:</label><input type="text" id="nome_compagno" required placeholder="Es. Luigi Bianchi"></div>
+</fieldset>
+<button id="btnInvia" type="submit">⚜️ Conferma Iscrizione Coppia ⚜️</button>
+<p id="messaggio" role="status" aria-live="polite" style="text-align:center;margin-top:12px"></p>
+</form>
+<a href="torneo.html" class="link-torna">⬅️ Torna alla pagina dei giochi</a>
+</main>
+<script>
+const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbxJwwBhs1QxzyOIQ-N7gKf2XmLMnHcTVpNaakehOifNPUxehIST-o6_zzLB0d1wTHIq/exec";
+
+function inviaAGoogleSheets(event, nomeGioco) {
+  event.preventDefault();
+  if (new Date() > new Date('2026-12-21T23:59:59')) {
+    alert("Spiacenti, le iscrizioni si sono chiuse il 21 Dicembre 2026!");
+    return;
+  }
+  const form = document.getElementById('formIscrizione');
+  if (!form.reportValidity()) return;
+
+  // Apps Script riceve questi campi tramite e.parameter.
+  const payload = new URLSearchParams();
+  payload.append('nome', document.getElementById('nome').value.trim());
+  payload.append('cognome', document.getElementById('cognome').value.trim());
+  payload.append('email', document.getElementById('email').value.trim());
+  payload.append('gioco', nomeGioco);
+  payload.append('compagno', document.getElementById('nome_compagno').value.trim());
+
+  const button = document.getElementById('btnInvia');
+  const messaggio = document.getElementById('messaggio');
+  button.disabled = true;
+  button.textContent = 'Invio in corso…';
+  messaggio.textContent = '';
+
+  fetch(URL_GOOGLE_SCRIPT, {method:'POST', mode:'no-cors', body:payload})
+    .then(() => {
+      // no-cors non permette al browser di leggere la risposta dello script.
+      messaggio.textContent = 'Richiesta inviata!';
+      form.reset();
+    })
+    .catch(() => {
+      messaggio.textContent = 'Invio non riuscito. Controlla la connessione e riprova.';
+    })
+    .finally(() => {
+      button.disabled = false;
+      button.textContent = '⚜️ Conferma Iscrizione Coppia ⚜️';
+    });
+}
+</script>
+</body>
+</html>

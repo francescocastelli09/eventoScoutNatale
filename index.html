@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natale con il Clan - Evento AGESCI</title>
+    <style>
+        :root {
+            --bg-green: #0a1f14;
+            --card-green: #143725;
+            --red-festive: #b71c1c;
+            --red-hover: #d32f2f;
+            --gold-primary: #d4af37;
+            --gold-light: #f7d774;
+            --text-white: #ffffff;
+            --text-sub: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-green);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 25px 15px;
+            background-image: radial-gradient(circle at top, #154d31 0%, var(--bg-green) 70%);
+        }
+
+        .header {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .badge-scout {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+            color: #000;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 5px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--gold-light);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1rem;
+            color: var(--text-sub);
+            line-height: 1.4;
+        }
+
+        /* Contenitore Bottoni */
+        .links-container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn-card {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            padding: 18px 20px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 2px solid var(--gold-primary);
+        }
+
+        .btn-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-icon {
+            font-size: 2.2rem;
+            margin-right: 18px;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .btn-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 4px;
+        }
+
+        .btn-desc {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+        }
+
+        /* Stili specifici per ciascun pulsante */
+        .btn-giochi {
+            background: linear-gradient(135deg, var(--card-green), #1b5e3a);
+        }
+
+        .btn-torneo {
+            background: linear-gradient(135deg, var(--red-festive), #8e0000);
+            border-color: var(--gold-light);
+        }
+
+        .btn-lotteria {
+            background: linear-gradient(135deg, #b8860b, #d4af37);
+            border-color: #fff;
+        }
+
+        .btn-lotteria .btn-title, .btn-lotteria .btn-desc {
+            color: #1a1a1a;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gold-primary);
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            padding-top: 15px;
+            width: 100%;
+            max-width: 480px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intestazione -->
+    <header class="header">
+        <span class="badge-scout">Clan Maria maddalena Nicosia 4 </span>
+        <h1>Christmas Clan Games</h1>
+
+	<div class="container">
+        <div> <h2>🎄 I giochi si terranno il 22 dicembre! 🎄</h2> 
+	<p>📍 Luogo: da definire</p> 
+	<p>🕒 Orario: da definire</p> 
+	</div> <!-- Intestazione con il Giglio AGESCI in tema natalizio -->
+        <header>
+            <div class="scout-logo-container">
+
+        <p class="subtitle">Scegli una sezione e partecipa alle attività della serata!</p>
+    </header>
+
+    <!-- I 3 Grandi Collegamenti -->
+    <main class="links-container">
+        
+        <!-- 1. Serata Giochi da Tavolo -->
+        <a href="giochi.html" class="btn-card btn-giochi">
+            <div class="btn-icon">🎲</div>
+            <div class="btn-content">
+                <span class="btn-title">Giochi da Tavolo</span>
+                <span class="btn-desc">Elenco dei giochi disponibili e tavolo libero</span>
+            </div>
+        </a>
+
+        <!-- 2. Torneo Scout di Carte -->
+        <a href="torneo.html" class="btn-card btn-torneo">
+            <div class="btn-icon">⚜️</div>
+            <div class="btn-content">
+                <span class="btn-title">Torneo di Carte</span>
+                <span class="btn-desc">Regolamento, orari e iscrizione al torneo</span>
+            </div>
+        </a>
+
+        <!-- 3. Lotteria di Natale -->
+        <a href="lotteria.html" class="btn-card btn-lotteria">
+            <div class="btn-icon">🎟️</div>
+            <div class="btn-content">
+                <span class="btn-title">Lotteria di Natale</span>
+                <span class="btn-desc">Scopri i premi in palio e l'estrazione</span>
+            </div>
+        </a>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Organizzato dal Clan Maria Maddalena Nicosia 4</p>
+        <p style="margin-top: 4px; color: var(--text-sub); font-size: 0.78rem;">Inquadra il QR code per tornare a questa pagina in qualsiasi momento</p>
+    </footer>
+
+</body>
+</html>
