@@ -1,0 +1,747 @@
+/* Una serata al campo: bosco, sabbia, legno, fuoco da bivacco. */
+:root {
+    --bosco: #1f4b33;
+    --bosco-notte: #12301f;
+    --sabbia: #ecdcb8;
+    --sabbia-chiara: #fbf3df;
+    --legno: #71472a;
+    --legno-scuro: #4a2c1a;
+    --fuoco: #f5821f;
+    --fuoco-chiaro: #ff9a3c;
+    --senape: #e7ae2f;
+    --senape-chiara: #f6cd68;
+    --inchiostro: #2a1d10;
+    --inchiostro-tenue: #5b4631;
+    --avorio: #fffaf0;
+    --brina: #d5e4d3;
+
+    --titoli: 'Rowdies', 'Trebuchet MS', sans-serif;
+    --testo: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
+
+    --raggio: 18px;
+    --ombra: 0 2px 4px rgba(74, 44, 26, .12), 0 12px 28px -8px rgba(74, 44, 26, .28);
+    --ombra-alta: 0 4px 8px rgba(74, 44, 26, .14), 0 22px 40px -12px rgba(74, 44, 26, .42);
+    --molla: cubic-bezier(.16, 1, .3, 1);
+
+    --venature: repeating-linear-gradient(178deg,
+        rgba(0, 0, 0, .13) 0 2px, transparent 2px 9px,
+        rgba(255, 255, 255, .05) 9px 11px, transparent 11px 23px);
+
+    --abeti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='64' viewBox='0 0 320 64'%3E%3Cpath fill='%2312301f' d='M0 64V52L10 34 15 42 26 16 37 42 42 34 52 52 60 40 66 46 76 24 86 46 92 40 98 50 112 6 126 38 121 38 134 58 146 38 152 44 162 22 172 44 178 38 190 56 204 30 209 38 218 12 227 38 232 30 244 54 254 40 260 46 268 28 276 46 282 40 288 48 298 20 308 44 313 38 320 52V64Z'/%3E%3Cpath fill='%23ecdcb8' d='M0 56C50 48 100 62 160 55S270 49 320 56V64H0Z'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    color-scheme: light;
+    accent-color: var(--bosco);
+    scrollbar-color: var(--legno) var(--sabbia);
+}
+
+body {
+    font-family: var(--testo);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--inchiostro);
+    background: var(--sabbia);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-text-size-adjust: 100%;
+}
+
+main { flex: 1; }
+
+::selection { background: var(--senape-chiara); color: var(--inchiostro); }
+
+h1, h2, h3 {
+    font-family: var(--titoli);
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+
+p { text-wrap: pretty; }
+
+a { color: inherit; text-underline-offset: 3px; }
+
+img { display: block; max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--fuoco); outline-offset: 3px; }
+
+.barra :focus-visible, .testata :focus-visible, .campo-bosco :focus-visible, .piede :focus-visible { outline-color: var(--senape-chiara); }
+
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: 18px; }
+
+.wrap--stretto { max-width: 660px; }
+
+.icona {
+    width: 1.4em;
+    height: 1.4em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.salta { position: absolute; left: 12px; top: -100px; z-index: 30; background: var(--avorio); padding: 10px 16px; border-radius: 10px; }
+.salta:focus { top: 10px; }
+
+/* ---------- Barra in alto ---------- */
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bosco-notte);
+    color: var(--avorio);
+    box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .7);
+}
+
+.barra .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; }
+
+.marchio { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: .9rem; line-height: 1.25; }
+
+.marchio img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--senape); }
+
+.indietro {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 14px 6px 10px;
+    border-radius: 12px;
+    background: rgba(255, 250, 240, .1);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .2s;
+}
+
+.indietro:hover { background: rgba(255, 250, 240, .2); }
+
+.indietro .icona { transition: transform .25s var(--molla); }
+
+.indietro:hover .icona { transform: translateX(-4px); }
+
+/* ---------- Bottoni ---------- */
+.bottone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fuoco);
+    color: var(--inchiostro);
+    font: 700 1.15rem/1.2 var(--titoli);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -8px rgba(20, 10, 2, .55);
+    transition: transform .25s var(--molla), background-color .2s, box-shadow .25s var(--molla);
+}
+
+.bottone:hover {
+    background: var(--fuoco-chiaro);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 24px -8px rgba(20, 10, 2, .6);
+}
+
+.bottone:active { transform: translateY(1px) scale(.99); }
+
+.bottone:disabled { opacity: .65; cursor: wait; transform: none; }
+
+.bottone .icona { transition: transform .25s var(--molla); }
+
+.bottone:hover .icona { transform: translateX(4px); }
+
+.bottone--piccolo { min-height: 44px; padding: 8px 18px; font-size: 1rem; }
+
+.bottone--largo { display: flex; width: 100%; }
+
+.collegamento {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+}
+
+.collegamento .icona { transition: transform .25s var(--molla); }
+
+.collegamento:hover .icona { transform: translateX(4px); }
+
+/* ---------- Testata nel bosco ---------- */
+.testata {
+    position: relative;
+    background: linear-gradient(var(--bosco-notte), var(--bosco) 65%);
+    color: var(--avorio);
+    padding: 0 0 84px;
+    overflow: hidden;
+}
+
+.testata::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 64px;
+    background: var(--abeti) repeat-x left bottom;
+    pointer-events: none;
+}
+
+.testata--interna { text-align: center; padding-top: 30px; padding-bottom: 82px; }
+
+.testata--interna h1 { font-size: clamp(2rem, 8vw, 3.1rem); color: var(--senape-chiara); }
+
+.testata--interna p { margin: 10px auto 0; max-width: 48ch; color: var(--brina); }
+
+/* Lucine di Natale */
+.luci {
+    display: flex;
+    justify-content: space-around;
+    height: 26px;
+    border-top: 2px solid rgba(231, 174, 47, .45);
+    overflow: hidden;
+}
+
+.luci i {
+    width: 9px;
+    height: 13px;
+    margin-top: 1px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--senape-chiara);
+    animation: lucine 2.6s ease-in-out infinite alternate;
+}
+
+.luci i:nth-child(even) { background: var(--fuoco-chiaro); margin-top: 7px; animation-delay: -1.3s; }
+
+@keyframes lucine { to { opacity: .4; } }
+
+/* ---------- Copertina della homepage ---------- */
+.copertina { display: grid; justify-items: center; text-align: center; gap: 18px; padding-top: 4px; }
+
+.stemma {
+    width: clamp(160px, 28vh, 250px);
+    height: auto;
+    aspect-ratio: 640 / 615;
+    object-fit: cover;
+    border-radius: 28px;
+    border: 6px solid var(--legno);
+    box-shadow: 0 0 0 2px var(--senape), 0 20px 36px -14px rgba(0, 0, 0, .7);
+}
+
+.copertina h1 { font-size: clamp(2.6rem, 13vw, 5.25rem); color: var(--senape-chiara); text-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+
+.copertina-testo { display: grid; justify-items: center; gap: 16px; }
+
+.cartello {
+    position: relative;
+    margin-top: 14px;
+    padding: 14px 24px 16px;
+    max-width: 360px;
+    background: var(--venature), var(--legno);
+    border-radius: 14px;
+    box-shadow: 0 12px 22px -10px rgba(0, 0, 0, .65), inset 0 0 0 2px rgba(255, 250, 240, .12);
+    color: var(--avorio);
+    transform-origin: 50% -22px;
+    animation: dondola 2.2s var(--molla) .25s both;
+}
+
+/* Le due corde a cui è appeso */
+.cartello::before, .cartello::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% - 12px);
+    width: 4px;
+    height: 34px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(45deg, #d9b878 0 3px, #a9854c 3px 6px);
+}
+
+.cartello::before { left: 28px; }
+.cartello::after { right: 28px; }
+
+@keyframes dondola {
+    0% { rotate: -5deg; }
+    25% { rotate: 3.5deg; }
+    48% { rotate: -2deg; }
+    70% { rotate: 1deg; }
+    100% { rotate: 0deg; }
+}
+
+.cartello strong { display: block; font: 700 1.3rem/1.25 var(--titoli); text-wrap: balance; }
+
+.cartello span { display: block; margin-top: 4px; font-size: .98rem; color: var(--sabbia); }
+
+.azioni { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 22px; }
+
+.testata .collegamento { color: var(--brina); }
+
+/* ---------- Sezioni ---------- */
+.sezione { padding-block: 48px; }
+
+.sezione-capo { max-width: 56ch; margin-bottom: 26px; }
+
+.sezione-capo p { margin-top: 10px; color: var(--inchiostro-tenue); }
+
+.sezione-capo .targhetta { margin-top: 14px; }
+
+h2 { color: var(--bosco); }
+
+.targhetta {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 10px;
+    background: var(--venature), var(--legno);
+    color: var(--avorio);
+    font: 700 1rem/1.3 var(--titoli);
+}
+
+.sezione-capo p.targhetta, .testata--interna p.targhetta { color: var(--avorio); margin-top: 14px; }
+
+/* Dettagli con icone */
+.dettagli {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--sabbia-chiara);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+    padding: 8px;
+}
+
+.dettagli li { display: flex; flex-direction: column; gap: 10px; padding: 16px 12px; }
+
+.dettagli .tondo { width: 48px; height: 48px; }
+
+.dettagli b { display: block; font: 700 1.1rem/1.25 var(--titoli); color: var(--legno-scuro); }
+
+.dettagli small { display: block; font-size: .9rem; color: var(--inchiostro-tenue); }
+
+.tondo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 50%;
+    background: var(--bosco);
+    color: var(--senape-chiara);
+}
+
+.tondo .icona { width: 55%; height: 55%; }
+
+.sezione--dettagli { padding-block: 18px 12px; }
+
+.dettagli li.omaggio {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 12px;
+    background: var(--senape-chiara);
+    font: 700 1.1rem/1.3 var(--titoli);
+    text-align: center;
+}
+
+.dettagli li.omaggio .icona { width: 1.8rem; height: 1.8rem; }
+
+/* Quanto si paga per i giochi da tavolo */
+p.formula, .campo-bosco p.formula, .testata--interna p.formula {
+    margin: 18px 0 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--senape-chiara);
+    color: var(--inchiostro);
+}
+
+.testata--interna p.formula { margin: 18px auto 12px; }
+
+.formula strong { display: block; margin-bottom: 4px; font: 700 1.35rem/1.2 var(--titoli); text-wrap: balance; }
+
+/* Programma: un sentiero con le sue tappe */
+.sentiero { list-style: none; display: grid; gap: 30px; }
+
+.sentiero li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+
+.sentiero li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 62px;
+    bottom: -24px;
+    border-left: 4px dashed var(--legno);
+    opacity: .55;
+}
+
+.sentiero .tondo { width: 56px; height: 56px; background: var(--venature), var(--legno); color: var(--avorio); }
+
+.sentiero li:last-child .tondo { background: var(--fuoco); color: var(--inchiostro); }
+
+.sentiero h3 { font-size: 1.3rem; color: var(--legno-scuro); padding-top: 2px; }
+
+.sentiero p { margin-top: 4px; max-width: 46ch; }
+
+.nota { margin-top: 28px; font-weight: 700; color: var(--inchiostro-tenue); }
+
+/* Torneo: le carte da scegliere */
+.sezione--torneo { background: var(--sabbia-chiara); }
+
+.tornei { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.tornei li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.torneo {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--raggio);
+    background: var(--avorio);
+    box-shadow: var(--ombra);
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform .3s var(--molla), box-shadow .3s var(--molla);
+}
+
+.torneo:focus-visible, .torneo.aperto { transform: translateY(-5px); box-shadow: var(--ombra-alta); }
+
+/* Il passaggio del mouse vale solo dove un mouse c'è: al tocco resterebbe "incollato" */
+@media (hover: hover) {
+    .torneo:hover { transform: translateY(-5px); box-shadow: var(--ombra-alta); }
+}
+
+/* Il tavolo di panno verde su cui stanno le carte */
+.mazzo {
+    position: relative;
+    height: 150px;
+    background: radial-gradient(80% 90% at 50% 40%, #2f6a48, var(--bosco-notte));
+    overflow: hidden;
+}
+
+.mazzo img {
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    height: 116px;
+    width: auto;
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: 0 8px 16px -6px rgba(0, 0, 0, .65);
+    transform-origin: 50% 120%;
+    transform: translateX(-50%) rotate(var(--giro, 0deg));
+    transition: transform .6s var(--molla), margin .6s var(--molla), scale .6s var(--molla);
+}
+
+.mazzo img:nth-child(1):not(:only-child) { --giro: -11deg; margin-left: -16px; }
+.mazzo img:nth-child(2) { --giro: 11deg; margin-left: 16px; }
+
+.torneo:is(:focus-visible, .aperto) .mazzo img:nth-child(1):not(:only-child) { --giro: -20deg; margin-left: -28px; }
+.torneo:is(:focus-visible, .aperto) .mazzo img:nth-child(2) { --giro: 20deg; margin-left: 28px; }
+.torneo:is(:focus-visible, .aperto) .mazzo img:only-child { --giro: -9deg; scale: 1.08; }
+
+@media (hover: hover) {
+    .torneo:hover .mazzo img:nth-child(1):not(:only-child) { --giro: -20deg; margin-left: -28px; }
+    .torneo:hover .mazzo img:nth-child(2) { --giro: 20deg; margin-left: 28px; }
+    .torneo:hover .mazzo img:only-child { --giro: -9deg; scale: 1.08; }
+}
+
+.mazzo img.logo-uno { width: min(148px, 76%); height: auto; top: 23px; background: none; box-shadow: none; border-radius: 0; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
+
+.torneo-testo { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 14px; }
+
+.torneo h3 { font-size: 1.2rem; color: var(--legno-scuro); }
+
+.iscriviti {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--fuoco);
+    font: 700 1rem var(--titoli);
+    transition: background-color .2s;
+}
+
+.torneo:hover .iscriviti { background: var(--fuoco-chiaro); }
+
+.iscriviti .icona { transition: transform .25s var(--molla); }
+
+.torneo:hover .iscriviti .icona { transform: translateX(4px); }
+
+.avviso { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-weight: 700; color: var(--legno-scuro); }
+
+.avviso .icona { width: 2rem; height: 2rem; }
+
+/* Giochi da tavolo in homepage: la foto del tavolo */
+.campo-bosco { background: var(--bosco); color: var(--avorio); }
+
+.tavolo-foto { width: 100%; height: auto; aspect-ratio: 1200 / 670; object-fit: cover; border-radius: var(--raggio); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .7); }
+
+.campo-bosco h2 { color: var(--senape-chiara); }
+
+.campo-bosco p { margin-top: 10px; color: var(--brina); }
+
+.campo-bosco p.targhetta { margin-top: 14px; color: var(--avorio); }
+
+.due-colonne { display: grid; gap: 26px; align-items: center; }
+
+.scatole { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 380px; margin-block: 20px; }
+
+.scatole li { display: grid; place-items: center; height: 64px; padding: 8px; border-radius: 10px; background: #fff; }
+
+.scatole img { width: 100%; height: 48px; object-fit: contain; }
+
+/* Lotteria: un biglietto vero e proprio */
+.biglietto {
+    --taglio: 16px;
+    display: grid;
+    border-radius: var(--raggio);
+    color: var(--inchiostro);
+    filter: drop-shadow(0 14px 18px rgba(74, 44, 26, .28));
+}
+
+.biglietto > div { padding: 26px 22px; }
+
+.biglietto-corpo {
+    background: var(--senape);
+    border-radius: var(--raggio) var(--raggio) 0 0;
+    mask: radial-gradient(circle var(--taglio) at 0 100%, #0000 98%, #000) bottom left / 51% 100% no-repeat,
+          radial-gradient(circle var(--taglio) at 100% 100%, #0000 98%, #000) bottom right / 51% 100% no-repeat;
+}
+
+.biglietto-matrice {
+    background: var(--senape-chiara);
+    border-top: 3px dashed var(--legno);
+    border-radius: 0 0 var(--raggio) var(--raggio);
+    mask: radial-gradient(circle var(--taglio) at 0 0, #0000 98%, #000) top left / 51% 100% no-repeat,
+          radial-gradient(circle var(--taglio) at 100% 0, #0000 98%, #000) top right / 51% 100% no-repeat;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.biglietto h2 { color: var(--inchiostro); }
+
+.biglietto-corpo p { margin-top: 10px; }
+
+.prezzo { font: 700 clamp(1.6rem, 7vw, 2.1rem)/1.15 var(--titoli); text-wrap: balance; }
+
+.biglietto .bottone { background: var(--bosco); color: var(--avorio); box-shadow: 0 8px 18px -8px rgba(20, 10, 2, .55); }
+
+.biglietto .bottone:hover { background: #2c6a48; }
+
+/* ---------- Pagina giochi ---------- */
+.giochi {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 14px;
+}
+
+.giochi li {
+    display: flex;
+    flex-direction: column;
+    background: var(--avorio);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+    overflow: hidden;
+    transition: transform .3s var(--molla), box-shadow .3s var(--molla);
+}
+
+.giochi li:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: var(--ombra-alta); }
+
+.logo { display: grid; place-items: center; height: 128px; padding: 12px; background: #fff; }
+
+.logo img { width: 100%; height: 104px; object-fit: contain; }
+
+.logo--scuro { background: #232a30; }
+
+.logo--pieno { background: #7d1517; }
+
+.giochi span {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 62px;
+    padding: 10px;
+    border-top: 2px solid var(--sabbia);
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--legno-scuro);
+}
+
+.in-arrivo {
+    margin-top: 22px;
+    padding: 18px;
+    border: 2px dashed var(--legno);
+    border-radius: var(--raggio);
+    text-align: center;
+    font: 700 1.3rem/1.3 var(--titoli);
+    color: var(--legno-scuro);
+}
+
+.regole { list-style: none; display: grid; gap: 22px; }
+
+.regole li { display: flex; gap: 16px; align-items: flex-start; }
+
+.regole .tondo { width: 52px; height: 52px; }
+
+.regole strong { display: block; font: 700 1.2rem/1.3 var(--titoli); font-style: normal; color: var(--legno-scuro); }
+
+/* ---------- Schede e moduli ---------- */
+.scheda {
+    background: var(--avorio);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+    padding: 22px 18px;
+}
+
+.iscrizione { display: grid; gap: 18px; padding-block: 18px 48px; align-items: start; }
+
+.riepilogo { border-radius: var(--raggio); overflow: hidden; background: var(--avorio); box-shadow: var(--ombra); }
+
+.riepilogo .mazzo { height: 150px; }
+
+.riepilogo-testo { padding: 16px 18px; text-align: center; }
+
+.riepilogo-testo .avviso { justify-content: center; margin-top: 14px; text-align: left; }
+
+.campo { margin-bottom: 16px; }
+
+label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--legno-scuro); }
+
+input {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    background: #fff;
+    color: var(--inchiostro);
+    caret-color: var(--fuoco);
+    border: 2px solid #b89d72;
+    border-radius: 12px;
+    font: 400 1.0625rem var(--testo);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:hover { border-color: var(--legno); }
+
+input:focus-visible { outline: none; border-color: var(--bosco); box-shadow: 0 0 0 4px rgba(31, 75, 51, .25); }
+
+input:user-invalid { border-color: #a8321b; }
+
+#messaggio:not(:empty) {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--bosco);
+    color: var(--avorio);
+    text-align: center;
+    font-weight: 700;
+    scroll-margin-bottom: 16px;
+}
+
+#messaggio.errore:not(:empty) { background: #fbe3da; color: #86240f; border: 2px solid #a8321b; }
+
+.sezione--biglietto { padding-block: 24px 56px; }
+
+/* ---------- Piede ---------- */
+.piede {
+    background: var(--venature), var(--legno-scuro);
+    color: var(--sabbia);
+    text-align: center;
+    padding: 30px 0 34px;
+    font-size: .95rem;
+}
+
+.piede .contatti { font: 700 1.2rem/1.35 var(--titoli); color: var(--avorio); }
+
+.piede .contatti a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    min-height: 54px;
+    margin: 14px auto 18px;
+    padding: 10px 24px;
+    border-radius: 14px;
+    background: var(--fuoco);
+    color: var(--inchiostro);
+    font-size: 1.15rem;
+    text-decoration: none;
+    transition: transform .25s var(--molla), background-color .2s;
+}
+
+.piede .contatti a:hover { background: var(--fuoco-chiaro); transform: translateY(-2px); }
+
+/* Sul telefono i riquadri sono stretti: mazzo più chiuso, che si apre senza uscire dai bordi */
+@media (max-width: 639px) {
+    .tornei .mazzo img:nth-child(1):not(:only-child) { --giro: -5deg; margin-left: -11px; }
+    .tornei .mazzo img:nth-child(2) { --giro: 5deg; margin-left: 11px; }
+    .tornei .torneo:is(:focus-visible, .aperto) .mazzo img:nth-child(1):not(:only-child) { --giro: -13deg; margin-left: -16px; }
+    .tornei .torneo:is(:focus-visible, .aperto) .mazzo img:nth-child(2) { --giro: 13deg; margin-left: 16px; }
+}
+
+@media (max-width: 639px) and (hover: hover) {
+    .tornei .torneo:hover .mazzo img:nth-child(1):not(:only-child) { --giro: -13deg; margin-left: -16px; }
+    .tornei .torneo:hover .mazzo img:nth-child(2) { --giro: 13deg; margin-left: 16px; }
+}
+
+@media (max-width: 360px) {
+    .tornei .mazzo img:not(.logo-uno) { height: 100px; top: 28px; }
+    .tornei .torneo.aperto .mazzo img:nth-child(1):not(:only-child) { margin-left: -10px; }
+    .tornei .torneo.aperto .mazzo img:nth-child(2) { margin-left: 10px; }
+}
+
+/* ---------- Schermi larghi ---------- */
+@media (min-width: 640px) {
+    .dettagli { grid-template-columns: repeat(4, 1fr); }
+    .tornei { grid-template-columns: repeat(6, 1fr); }
+    .tornei li { grid-column: span 2; }
+    .tornei li:nth-child(4), .tornei li:last-child:nth-child(odd) { grid-column: span 3; }
+    .scheda { padding: 30px; }
+}
+
+@media (min-width: 860px) {
+    .copertina { grid-template-columns: 1.2fr 1fr; align-items: center; justify-items: start; text-align: left; gap: 48px; padding-block: 28px 18px; }
+    .copertina-testo { order: -1; justify-items: start; gap: 22px; }
+    .copertina h1 { font-size: clamp(3.6rem, 7vw, 5.25rem); }
+    .stemma { width: min(100%, 430px); justify-self: end; rotate: 2deg; }
+    .cartello { text-align: center; }
+    .azioni { justify-content: flex-start; }
+    .sezione { padding-block: 72px; }
+    .sezione--dettagli { padding-block: 26px 12px; }
+    .dettagli li { flex-direction: row; align-items: center; }
+    .due-colonne { grid-template-columns: 1.1fr 1fr; gap: 48px; }
+    .programma { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: start; }
+    .biglietto { grid-template-columns: 1.7fr 1fr; }
+    .biglietto-corpo {
+        border-radius: var(--raggio) 0 0 var(--raggio);
+        mask: radial-gradient(circle var(--taglio) at 100% 0, #0000 98%, #000) top right / 100% 51% no-repeat,
+              radial-gradient(circle var(--taglio) at 100% 100%, #0000 98%, #000) bottom right / 100% 51% no-repeat;
+    }
+    .biglietto-matrice {
+        border-top: 0;
+        border-left: 3px dashed var(--legno);
+        border-radius: 0 var(--raggio) var(--raggio) 0;
+        mask: radial-gradient(circle var(--taglio) at 0 0, #0000 98%, #000) top left / 100% 51% no-repeat,
+              radial-gradient(circle var(--taglio) at 0 100%, #0000 98%, #000) bottom left / 100% 51% no-repeat;
+    }
+    .iscrizione { grid-template-columns: 1fr 1.35fr; max-width: 940px; }
+    .riepilogo { position: sticky; top: 82px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

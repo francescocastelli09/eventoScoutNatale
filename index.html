@@ -3,212 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Natale con il Clan - Evento AGESCI</title>
-    <style>
-        :root {
-            --bg-green: #0a1f14;
-            --card-green: #143725;
-            --red-festive: #b71c1c;
-            --red-hover: #d32f2f;
-            --gold-primary: #d4af37;
-            --gold-light: #f7d774;
-            --text-white: #ffffff;
-            --text-sub: #e0e0e0;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-green);
-            color: var(--text-white);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 25px 15px;
-            background-image: radial-gradient(circle at top, #154d31 0%, var(--bg-green) 70%);
-        }
-
-        .header {
-            text-align: center;
-            margin-top: 15px;
-            margin-bottom: 30px;
-            width: 100%;
-            max-width: 500px;
-        }
-
-        .badge-scout {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
-            color: #000;
-            font-weight: bold;
-            font-size: 0.85rem;
-            padding: 5px 16px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            color: var(--gold-light);
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-            margin-bottom: 10px;
-        }
-
-        p.subtitle {
-            font-size: 1rem;
-            color: var(--text-sub);
-            line-height: 1.4;
-        }
-
-        /* Contenitore Bottoni */
-        .links-container {
-            width: 100%;
-            max-width: 480px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            margin-bottom: 30px;
-        }
-
-        .btn-card {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            padding: 18px 20px;
-            border-radius: 16px;
-            transition: all 0.3s ease;
-            position: relative;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            border: 2px solid var(--gold-primary);
-        }
-
-        .btn-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
-        }
-
-        .btn-icon {
-            font-size: 2.2rem;
-            margin-right: 18px;
-            min-width: 45px;
-            text-align: center;
-        }
-
-        .btn-content {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .btn-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-white);
-            margin-bottom: 4px;
-        }
-
-        .btn-desc {
-            font-size: 0.88rem;
-            color: var(--text-sub);
-        }
-
-        /* Stili specifici per ciascun pulsante */
-        .btn-giochi {
-            background: linear-gradient(135deg, var(--card-green), #1b5e3a);
-        }
-
-        .btn-torneo {
-            background: linear-gradient(135deg, var(--red-festive), #8e0000);
-            border-color: var(--gold-light);
-        }
-
-        .btn-lotteria {
-            background: linear-gradient(135deg, #b8860b, #d4af37);
-            border-color: #fff;
-        }
-
-        .btn-lotteria .btn-title, .btn-lotteria .btn-desc {
-            color: #1a1a1a;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--gold-primary);
-            border-top: 1px solid rgba(212, 175, 55, 0.3);
-            padding-top: 15px;
-            width: 100%;
-            max-width: 480px;
-        }
-    </style>
+    <meta name="theme-color" content="#12301f">
+    <title>Natale con il Clan · Christmas Clan Games</title>
+    <link rel="icon" href="img/icona.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Rowdies:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Intestazione -->
-    <header class="header">
-        <span class="badge-scout">Clan Maria maddalena Nicosia 4 </span>
-        <h1>Christmas Clan Games</h1>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-	<div class="container">
-        <div> <h2>🎄 I giochi si terranno il 22 dicembre! 🎄</h2> 
-	<p>📍 Luogo: da definire</p> 
-	<p>🕒 Orario: da definire</p>
-	<p>🕒 Costo: da definire</p>
-			
-	</div> <!-- Intestazione con il Giglio AGESCI in tema natalizio -->
-        <header>
-            <div class="scout-logo-container">
-
-        <p class="subtitle">Scegli una sezione e partecipa alle attività della serata!</p>
+    <header class="barra">
+        <div class="wrap">
+            <a class="marchio" href="#contenuto"><img src="img/icona.jpg" alt=""> <span>Clan Maria Maddalena<br>Nicosia 4</span></a>
+            <a class="bottone bottone--piccolo" href="#torneo">Iscriviti</a>
+        </div>
     </header>
 
-    <!-- I 3 Grandi Collegamenti -->
-    <main class="links-container">
-        
-        <!-- 1. Serata Giochi da Tavolo -->
-        <a href="giochi.html" class="btn-card btn-giochi">
-            <div class="btn-icon">🎲</div>
-            <div class="btn-content">
-                <span class="btn-title">Giochi da Tavolo</span>
-                <span class="btn-desc">Elenco dei giochi disponibili e tavolo libero</span>
+    <main id="contenuto">
+        <div class="testata">
+            <div class="luci" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="wrap copertina">
+                <img class="stemma" src="img/emblema.jpg" width="640" height="615" alt="Giglio scout AGESCI con cappello di Babbo Natale">
+                <div class="copertina-testo">
+                    <h1>Christmas Clan Games</h1>
+                    <p class="cartello"><strong>I giochi si terranno il 22 dicembre!</strong><span>Androne comunale · ore 19:00</span></p>
+                    <div class="azioni">
+                        <a class="bottone" href="#torneo">Iscriviti al torneo <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a class="collegamento" href="#programma">Programma della serata <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </div>
             </div>
-        </a>
+        </div>
 
-        <!-- 2. Torneo Scout di Carte -->
-        <a href="torneo.html" class="btn-card btn-torneo">
-            <div class="btn-icon">⚜️</div>
-            <div class="btn-content">
-                <span class="btn-title">Torneo di Carte</span>
-                <span class="btn-desc">Regolamento, orari e iscrizione al torneo</span>
+        <section class="sezione sezione--dettagli" aria-label="Dettagli della serata">
+            <div class="wrap">
+                <ul class="dettagli">
+                    <li><span class="tondo"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 15h.01"/></svg></span><span><b>Quando</b><small>22 dicembre 2026</small></span></li>
+                    <li><span class="tondo"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.8-7-11.5a7 7 0 0 1 14 0C19 15.200 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Luogo</b><small>Androne comunale</small></span></li>
+                    <li><span class="tondo"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span><b>Orario</b><small>ore 19:00</small></span></li>
+                    <li><span class="tondo"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.500l4 4"/></svg></span><span><b>Iscrizioni</b><small>entro il 21 dicembre</small></span></li>
+                    <li class="omaggio"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9zM12 13v7M8 20h8M7 7.500h10"/></svg> Aperitivo e stuzzichini gratuiti</li>
+                </ul>
             </div>
-        </a>
+        </section>
 
-        <!-- 3. Lotteria di Natale -->
-        <a href="lotteria.html" class="btn-card btn-lotteria">
-            <div class="btn-icon">🎟️</div>
-            <div class="btn-content">
-                <span class="btn-title">Lotteria di Natale</span>
-                <span class="btn-desc">Scopri i premi in palio e l'estrazione</span>
+        <section class="sezione" id="programma">
+            <div class="wrap programma">
+                <div class="sezione-capo">
+                    <h2>Programma della serata</h2>
+                    <p>Dall'iscrizione all'estrazione, in tre tappe.</p>
+                </div>
+                <ol class="sentiero">
+                    <li><span class="tondo"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.500l4 4"/></svg></span><div><h3>Entro il 21 dicembre</h3><p>Scegli il tuo gioco e iscriviti al torneo di carte.</p></div></li>
+                    <li><span class="tondo"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="11" height="15" rx="2" transform="rotate(10 14.5 11.500)"/><path d="M9 5.500 4.600 6.800a2 2 0 0 0-1.400 2.500L6 18.5a2 2 0 0 0 2.5 1.300l3-.9"/></svg></span><div><h3>22 dicembre: si gioca!</h3><p>Appuntamento alle 19:00 nell'androne comunale per il torneo di carte e i giochi da tavolo. I tavoli sono aperti per tutta la durata dell'evento. <strong>Aperitivo e stuzzichini gratuiti!</strong></p></div></li>
+                    <li><span class="tondo"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.500 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 1.500.8 2.200 1.700 2.500C10 8 10.500 5 12 3zM5 21l14-3M5 18l14 3"/></svg></span><div><h3>A fine serata</h3><p>Estrazione ufficiale della lotteria.</p></div></li>
+                </ol>
             </div>
-        </a>
+        </section>
 
+        <section class="sezione sezione--torneo" id="torneo">
+            <div class="wrap">
+                <div class="sezione-capo">
+                    <h2>Torneo di Carte</h2>
+                    <p>Scegli il tuo gioco e iscriviti entro il 21 dicembre.</p>
+                    <p class="targhetta">7 € a persona</p>
+                </div>
+                <ul class="tornei">
+                    <li><a class="torneo" href="primoGiocoTorneoScoutindex.html"><div class="mazzo" aria-hidden="true"><img src="img/giochi/carta-asso-denari.png" alt=""><img src="img/giochi/carta-re-bastoni.png" alt=""></div><span class="torneo-testo"><h3>Briscola in 4</h3><span class="iscriviti">Iscriviti <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+                    <li><a class="torneo" href="secondoGiocoTorneoScoutindex.html"><div class="mazzo" aria-hidden="true"><img src="img/giochi/uno.svg" alt="" class="logo-uno"></div><span class="torneo-testo"><h3>UNO</h3><span class="iscriviti">Iscriviti <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+                    <li><a class="torneo" href="terzoGiocoTorneoScoutindex.html"><div class="mazzo" aria-hidden="true"><img src="img/giochi/carta-cavallo-denari.png" alt=""><img src="img/giochi/carta-fante-bastoni.png" alt=""></div><span class="torneo-testo"><h3>Bestia</h3><span class="iscriviti">Iscriviti <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+                    <li><a class="torneo" href="quartoGiocoTorneoScoutindex.html"><div class="mazzo" aria-hidden="true"><img src="img/giochi/carta-asso.svg" alt=""><img src="img/giochi/carta-re.svg" alt=""></div><span class="torneo-testo"><h3>Poker Texano</h3><span class="iscriviti">Iscriviti <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+                    <li><a class="torneo" href="quintoGiocoTorneoScoutindex.html"><div class="mazzo" aria-hidden="true"><img src="img/giochi/carta-jolly.svg" alt=""><img src="img/giochi/carta-asso.svg" alt=""></div><span class="torneo-testo"><h3>Burraco</h3><span class="iscriviti">Iscriviti <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+                </ul>
+                <p class="avviso"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.500M12 16.500V21M3 12h4.500M16.500 12H21" stroke-width="2.6"/></svg> Le fiches le trovi già lì.</p>
+            </div>
+        </section>
+
+        <section class="sezione campo-bosco">
+            <div class="wrap due-colonne">
+                <img class="tavolo-foto" src="img/tavolo.jpg" width="1200" height="670" loading="lazy" alt="Tavolo di legno con carte, giochi, dadi e il fazzolettone scout">
+                <div>
+                    <h2>Giochi da Tavolo</h2>
+                    <p>Elenco dei giochi disponibili e tavolo libero</p>
+                    <p class="formula"><strong>5 € e giochi quanto vuoi</strong> Paghi una volta sola, e provi tutti i giochi da tavolo che vuoi.</p>
+                    <ul class="scatole" aria-label="Alcuni dei giochi">
+                        <li><img src="img/giochi/monopoly.png" alt="Monopoly" loading="lazy"></li>
+                        <li><img src="img/giochi/catan.png" alt="Catan" loading="lazy"></li>
+                        <li><img src="img/giochi/dobble.png" alt="Dobble" loading="lazy"></li>
+                        <li><img src="img/giochi/cluedo.png" alt="Cluedo" loading="lazy"></li>
+                        <li><img src="img/giochi/ticket-to-ride.webp" alt="Ticket to Ride" loading="lazy"></li>
+                        <li><img src="img/giochi/indovina-chi.png" alt="Indovina Chi?" loading="lazy"></li>
+                    </ul>
+                    <a class="bottone" href="giochi.html">Vedi tutti i giochi <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="sezione" aria-labelledby="lotteria">
+            <div class="wrap">
+                <div class="biglietto">
+                    <div class="biglietto-corpo">
+                        <h2 id="lotteria">Lotteria di Natale</h2>
+                        <p>Biglietti ed estrazione a fine serata</p>
+                    </div>
+                    <div class="biglietto-matrice">
+                        <p class="prezzo">1 € a biglietto</p>
+                        <a class="bottone" href="lotteria.html">Vai alla lotteria <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>Organizzato dal Clan Maria Maddalena Nicosia 4</p>
-        <p style="margin-top: 4px; color: var(--text-sub); font-size: 0.78rem;">Inquadra il QR code per tornare a questa pagina in qualsiasi momento</p>
+    <footer class="piede">
+        <div class="wrap">
+            <p class="contatti">Per informazioni e regolamenti, contattaci: <a href="https://wa.me/393519795422?text=Ciao%2C%20volevo%20informazioni%20riguardo%20alla%20serata%20Christmas%20Clan%20Games" target="_blank" rel="noopener"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.5-4.7A8.8 8.8 0 1 1 7.8 19.6z"/><path d="M9 8.2c.3-.5 1.2-.6 1.4 0l.7 1.7-.8 1a6 6 0 0 0 2.9 2.9l1-.8 1.7.8c.5.3.3 1.300-.4 1.7-1 .700-2.6.4-4.3-.7a9 9 0 0 1-2.4-2.6c-.6-1.200-.4-3 .2-4z"/></svg> Scrivici su WhatsApp</a></p>
+            <p>Organizzato dal Clan Maria Maddalena Nicosia 4</p>
+        </div>
     </footer>
+
+    <script>
+        // Sui telefoni non c'è il mouse: si apre la riga di carte più vicina al centro dello schermo, una sola alla volta.
+        if (matchMedia('(hover: none)').matches) {
+            const tornei = [...document.querySelectorAll('.torneo')];
+            let inAttesa = false;
+            const aggiorna = () => {
+                inAttesa = false;
+                // Si misura la voce dell'elenco, che non si muove quando il riquadro si solleva.
+                const righe = tornei.map((t) => Math.round(t.parentElement.getBoundingClientRect().top));
+                let scelta = null;
+                let minima = innerHeight * 0.3;
+                for (const alto of righe) {
+                    const distanza = Math.abs(alto + 75 - innerHeight / 2);
+                    if (distanza < minima) { minima = distanza; scelta = alto; }
+                }
+                tornei.forEach((t, i) => t.classList.toggle('aperto', righe[i] === scelta));
+            };
+            const richiedi = () => {
+                if (!inAttesa) { inAttesa = true; requestAnimationFrame(aggiorna); }
+            };
+            addEventListener('scroll', richiedi, { passive: true });
+            addEventListener('resize', richiedi);
+            aggiorna();
+        }
+    </script>
+
 
 </body>
 </html>

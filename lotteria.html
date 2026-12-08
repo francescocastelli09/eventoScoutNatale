@@ -3,218 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎟️ Lotteria Natalizia Scout 2026 ⚜️</title>
-    
+    <meta name="theme-color" content="#12301f">
+    <title>Lotteria Natalizia Scout 2026</title>
+    <link rel="icon" href="img/icona.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-main: #0a1c12;
-            --surface-dark: #122b1d;
-            --surface-card: #183826;
-            --accent-red: #c01321;
-            --accent-gold: #d4af37;
-            --accent-gold-light: #f9e29c;
-            --text-light: #f4f6f4;
-            --text-muted: #b3c4b8;
-            --border-gold: rgba(212, 175, 55, 0.4);
-            --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.5);
-            --radius-main: 16px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle at top, #163a26 0%, var(--bg-main) 100%);
-            color: var(--text-light);
-            min-height: 100vh;
-            padding: 20px 15px;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            background: linear-gradient(135deg, #8b0008 0%, var(--accent-red) 100%);
-            padding: 30px 20px;
-            border-radius: var(--radius-main);
-            border: 2px solid var(--accent-gold);
-            box-shadow: var(--shadow-card);
-            margin-bottom: 30px;
-        }
-
-        .scout-logo-container {
-            margin: 0 auto 10px auto;
-            display: inline-block;
-            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
-        }
-
-        header h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #ffffff;
-            text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.7);
-        }
-
-        header p {
-            color: var(--accent-gold-light);
-            font-weight: 600;
-            margin-top: 5px;
-        }
-
-        main {
-            background-color: var(--surface-dark);
-            padding: 35px 25px;
-            border-radius: var(--radius-main);
-            border: 1px solid var(--border-gold);
-            box-shadow: var(--shadow-card);
-        }
-
-        .info-box {
-            background-color: var(--surface-card);
-            border: 2px dashed var(--accent-gold);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .info-box h3 {
-            color: var(--accent-gold-light);
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-
-        .prezzi-ticket {
-            background-color: var(--accent-gold);
-            color: #0a1c12;
-            font-weight: 800;
-            font-size: 1.1rem;
-            padding: 10px 20px;
-            border-radius: 30px;
-            display: inline-block;
-            margin: 10px 0;
-        }
-
-        .lista-premi-lotteria {
-            list-style: none;
-            margin-top: 20px;
-        }
-
-        .lista-premi-lotteria li {
-            background-color: rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 10px;
-            padding: 12px 16px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .premio-num {
-            background-color: var(--accent-red);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.85rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            white-space: nowrap;
-        }
-
-        .link-torna {
-            display: block;
-            text-align: center;
-            margin-top: 25px;
-            color: var(--accent-gold-light);
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .link-torna:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Rowdies:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <div class="scout-logo-container">
-                <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <g fill="#d4af37" stroke="#f9e29c" stroke-width="1.5">
-                        <path d="M50,8 C44,24 39,38 34,48 C42,48 47,41 50,28 C53,41 58,48 66,48 C61,38 56,24 50,8 Z" />
-                        <path d="M32,46 C23,43 12,34 12,24 C12,18 18,16 23,20 C29,25 32,35 36,45 Z" />
-                        <path d="M68,46 C77,43 88,34 88,24 C88,18 82,16 77,20 C71,25 68,35 64,45 Z" />
-                        <path d="M34,49 C23,52 16,61 16,69 C16,75 22,77 26,73 C30,68 34,58 42,53 Z" />
-                        <path d="M66,49 C77,52 84,61 84,69 C84,75 78,77 74,73 C70,68 66,58 58,53 Z" />
-                        <rect x="34" y="49" width="32" height="8" rx="4" fill="#b3000c" stroke="#d4af37" stroke-width="1.5" />
-                        <path d="M44,57 C45,69 39,80 33,86 C42,86 47,80 50,71 C53,80 58,86 67,86 C61,80 55,69 56,57 Z" />
-                    </g>
-                </svg>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+
+    <nav class="barra" aria-label="Navigazione">
+        <div class="wrap">
+            <a class="indietro" href="index.html"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Homepage</a>
+            <a class="marchio" href="index.html" tabindex="-1" aria-hidden="true"><img src="img/icona.jpg" alt=""></a>
+        </div>
+    </nav>
+
+    <main id="contenuto">
+        <header class="testata testata--interna">
+            <div class="wrap">
+                <h1>Lotteria Natalizia Scout</h1>
+                <p>Sostieni il Gruppo Scout e vinci fantastici premi!</p>
             </div>
-            <h1>🎟️ Lotteria Natalizia Scout 🎁</h1>
-            <p>Sostieni il Gruppo Scout e vinci fantastici premi!</p>
         </header>
 
-        <main>
-            <div class="info-box">
-  		<h3>📢Dove è possibile l'acquisto di biglietti?</h3>
-                <p>In giro per Nicosia e durante la serata!</p>
-                <div class="prezzi-ticket">🎟️ 1 Biglietto = 1,00 € </div>
-                <p style="font-size: 0.9rem; margin-top: 8px;">⏰ Estrazione ufficiale: <strong>22 Dicembre 2026</strong> a fine serata!</p>
+        <section class="sezione sezione--biglietto">
+            <div class="wrap">
+                <div class="biglietto">
+                    <div class="biglietto-corpo">
+                        <h2>Dove è possibile l'acquisto dei biglietti?</h2>
+                        <p>In giro per Nicosia e durante la serata!</p>
+                    </div>
+                    <div class="biglietto-matrice">
+                        <p class="prezzo">1 biglietto = 1,00 €</p>
+                        <p>Estrazione ufficiale: <strong>22 dicembre 2026</strong> a fine serata!</p>
+                    </div>
+                </div>
             </div>
+        </section>
+    </main>
 
-            <h2 style="color: var(--accent-gold-light); border-bottom: 2px solid var(--accent-red); padding-bottom: 5px; text-align: center;">🎁 Premi in Palio</h2>
+    <footer class="piede">
+        <div class="wrap">
+            <p>Il ricavato è destinato alle attività del Gruppo Scout</p>
+        </div>
+    </footer>
 
-            <ul class="lista-premi-lotteria">
-                <li>
-                    <span class="premio-num">1° ESTRATTO</span>
-                    <div><strong>Mega Cesto Natalizio Scout:</strong> Prodotti tipici, panettone artigianale, spumante e gadget scout.</div>
-                </li>
-                <li>
-                    <span class="premio-num">2° ESTRATTO</span>
-                    <div><strong>Zaino da Trekking Scout 50L:</strong> Modello tecnico da escursione invernale.</div>
-                </li>
-                <li>
-                    <span class="premio-num">3° ESTRATTO</span>
-                    <div><strong>Sacco a Pelo Termico:</strong> Ideale per uscite di reparto e campatella.</div>
-                </li>
-                <li>
-                    <span class="premio-num">4° - 5° ESTRATTO</span>
-                    <div><strong>Cesto Natalizio "Dolci Festività":</strong> Selezione di dolciumi, torroni e cioccolato.</div>
-                </li>
-                <li>
-                    <span class="premio-num">6° - 10° ESTRATTO</span>
-                    <div><strong>Kit Gadget Scout 2027:</strong> Tazza termica + Calendario Scout 2027 + Portachiavi.</div>
-                </li>
-            </ul>
-
-            <a href="index.html" class="link-torna">⬅️ Torna alla homepage</a>
-        </main>
-
-        <footer>
-            <p>© 2026 Torneo Natalizio di Carte Scout ⚜️ — Ricavato destinato alle attività del Gruppo Scout</p>
-        </footer>
-    </div>
 
 </body>
 </html>

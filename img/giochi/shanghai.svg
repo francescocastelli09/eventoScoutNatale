@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110">
+  <title>Bastoncini dello Shanghai</title>
+  <defs>
+    <g id="b">
+      <path d="M-68 0 -52-2.4H52L68 0 52 2.4H-52Z" fill="#e2bd7d" stroke="#7a5530" stroke-width=".8"/>
+    </g>
+  </defs>
+  <g transform="translate(80 55) rotate(24)"><use href="#b"/><path d="M-44-2.4h7v4.8h-7zM37-2.4h7v4.8h-7z" fill="#c8362b"/></g>
+  <g transform="translate(76 58) rotate(-38)"><use href="#b"/><path d="M-44-2.4h7v4.8h-7zM-33-2.4h5v4.8h-5zM37-2.4h7v4.8h-7z" fill="#2c6a48"/></g>
+  <g transform="translate(86 52) rotate(72) scale(.76 1)"><use href="#b"/><path d="M-44-2.4h8v4.8h-8zM36-2.4h8v4.8h-8z" fill="#2b5c9e"/></g>
+  <g transform="translate(78 50) rotate(-8)"><use href="#b"/><path d="M-46-2.4h8v4.8h-8zM38-2.4h8v4.8h-8z" fill="#e7ae2f"/></g>
+  <g transform="translate(82 60) rotate(8)"><use href="#b"/><path d="M-44-2.4h7v4.8h-7zM37-2.4h7v4.8h-7z" fill="#c8362b"/></g>
+  <g transform="translate(72 52) rotate(-66) scale(.76 1)"><use href="#b"/><path d="M-44-2.4h8v4.8h-8zM36-2.4h8v4.8h-8z" fill="#2a1d10"/></g>
+</svg>

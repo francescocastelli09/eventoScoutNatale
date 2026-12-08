@@ -1,200 +1,79 @@
-```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iscrizione Bestia - Torneo Scout 2026</title>
-
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0f2b1d;
-            color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-            line-height: 1.6;
-        }
-
-        main {
-            max-width: 600px;
-            margin: 30px auto;
-            background-color: #1a432c;
-            padding: 30px;
-            border-radius: 12px;
-            border: 2px solid #d4af37;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-
-        h1 {
-            color: #f8de7e;
-            text-align: center;
-            border-bottom: 2px solid #b3000c;
-            padding-bottom: 10px;
-        }
-
-        .campo-form {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        input[type="text"],
-        input[type="email"] {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #d4af37;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 1rem;
-        }
-
-        button {
-            width: 100%;
-            background-color: #b3000c;
-            color: #ffffff;
-            border: 2px solid #d4af37;
-            padding: 12px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 15px;
-            transition: background-color 0.3s;
-        }
-
-        button:hover {
-            background-color: #e60012;
-        }
-
-        button:disabled {
-            opacity: 0.65;
-            cursor: wait;
-        }
-
-        .link-torna {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #f8de7e;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .link-torna:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <meta name="theme-color" content="#12301f">
+    <title>Iscrizione Bestia · Torneo Scout 2026</title>
+    <link rel="icon" href="img/icona.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Rowdies:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <main>
-        <h1>⚜️ Iscrizione: Bestia 🃏</h1>
 
-        <p style="text-align: center;">
-            Inserisci i tuoi dati per registrarti al torneo individuale di Bestia.
-        </p>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-        <form id="formIscrizione"
-              onsubmit="inviaAGoogleSheets(event, 'Bestia')">
 
-            <div class="campo-form">
-                <label for="nome">Nome del Giocatore:</label>
-                <input type="text" id="nome" required
-                       placeholder="Es. Mario">
+    <nav class="barra" aria-label="Navigazione">
+        <div class="wrap">
+            <a class="indietro" href="index.html#torneo"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Homepage</a>
+            <a class="marchio" href="index.html" tabindex="-1" aria-hidden="true"><img src="img/icona.jpg" alt=""></a>
+        </div>
+    </nav>
+
+    <main id="contenuto">
+        <header class="testata testata--interna">
+            <div class="wrap">
+                <h1>Iscrizione Bestia</h1>
+                <p>Inserisci i tuoi dati per registrarti al torneo.</p>
             </div>
+        </header>
 
-            <div class="campo-form">
-                <label for="cognome">Cognome del Giocatore:</label>
-                <input type="text" id="cognome" required
-                       placeholder="Es. Rossi">
+        <div class="wrap wrap--stretto iscrizione">
+            <aside class="riepilogo">
+                <div class="mazzo" aria-hidden="true"><img src="img/giochi/carta-cavallo-denari.png" alt=""><img src="img/giochi/carta-fante-bastoni.png" alt=""></div>
+                <div class="riepilogo-testo">
+                    <p class="targhetta">7,00 € a persona</p>
+                    <p>Iscrizioni entro il 21 dicembre</p>
+                    <p class="avviso"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.500M12 16.500V21M3 12h4.500M16.500 12H21" stroke-width="2.6"/></svg> Le fiches le trovi già lì.</p>
+                </div>
+            </aside>
+
+            <div class="scheda">
+                <form id="formIscrizione" data-gioco="Bestia">
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input id="nome" type="text" autocomplete="given-name" required>
+                    </div>
+                    <div class="campo">
+                        <label for="cognome">Cognome</label>
+                        <input id="cognome" type="text" autocomplete="family-name" required>
+                    </div>
+                    <div class="campo">
+                        <label for="eta">Età</label>
+                        <input id="eta" type="number" inputmode="numeric" min="1" max="110" step="1" required>
+                    </div>
+                    <div class="campo">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" autocomplete="email" required>
+                    </div>
+                    <button class="bottone bottone--largo" id="btnInvia" type="submit">Conferma iscrizione</button>
+                    <p id="messaggio" role="status" aria-live="polite"></p>
+                </form>
             </div>
-
-            <div class="campo-form">
-                <label for="email">Indirizzo Email:</label>
-                <input type="email" id="email" required
-                       placeholder="mario.rossi@email.it">
-            </div>
-
-            <button id="btnInvia" type="submit">
-                ⚜️ Conferma Iscrizione Bestia ⚜️
-            </button>
-
-            <p id="messaggio" role="status" aria-live="polite"
-               style="text-align:center;margin-top:12px"></p>
-        </form>
-
-        <a href="torneo.html"
-           class="link-torna">
-            ⬅️ Torna alla pagina dei giochi
-        </a>
+        </div>
     </main>
 
-    <script>
-        const URL_GOOGLE_SCRIPT =
-        "https://script.google.com/macros/s/AKfycbxJwwBhs1QxzyOIQ-N7gKf2XmLMnHcTVpNaakehOifNPUxehIST-o6_zzLB0d1wTHIq/exec";
+    <footer class="piede">
+        <div class="wrap">
+            <p>Organizzato dal Clan Maria Maddalena Nicosia 4</p>
+        </div>
+    </footer>
 
-        function inviaAGoogleSheets(event, nomeGioco) {
-            event.preventDefault();
 
-            if (new Date() > new Date('2026-12-21T23:59:59')) {
-                alert("Spiacenti, le iscrizioni si sono chiuse il 21 Dicembre 2026!");
-                return;
-            }
+    <script src="iscrizione.js"></script>
 
-            const form = document.getElementById('formIscrizione');
-
-            if (!form.reportValidity()) {
-                return;
-            }
-
-            const payload = new URLSearchParams();
-
-            payload.append('nome',
-                document.getElementById('nome').value.trim());
-
-            payload.append('cognome',
-                document.getElementById('cognome').value.trim());
-
-            payload.append('email',
-                document.getElementById('email').value.trim());
-
-            payload.append('gioco', nomeGioco);
-            payload.append('compagno', '-');
-
-            const button = document.getElementById('btnInvia');
-            const messaggio = document.getElementById('messaggio');
-
-            button.disabled = true;
-            button.textContent = 'Invio in corso…';
-            messaggio.textContent = '';
-
-            fetch(URL_GOOGLE_SCRIPT, {
-                method: 'POST',
-                mode: 'no-cors',
-                body: payload
-            })
-            .then(() => {
-                messaggio.textContent =
-                    'Richiesta inviata!';
-
-                form.reset();
-            })
-            .catch(() => {
-                messaggio.textContent =
-                    'Invio non riuscito. Controlla la connessione e riprova.';
-            })
-            .finally(() => {
-                button.disabled = false;
-                button.textContent =
-                    '⚜️ Conferma Iscrizione Bestia ⚜️';
-            });
-        }
-    </script>
 </body>
 </html>
-```
